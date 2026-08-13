@@ -3,10 +3,12 @@ import cors from 'cors'
 import sequelize from './config/db.js';
 import './models/index.js';
 import productRoutes from './routes/productRoutes.js'
+import userRoutes from './routes/userRoutes.js';
 const app = express()
 
 app.use(express.json())
 app.use(cors())
+app.use('/api/users', userRoutes)
 app.use('/api/products', productRoutes)
 const port = process.env.PORT
 
