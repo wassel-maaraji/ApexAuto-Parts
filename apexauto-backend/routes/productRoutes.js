@@ -7,20 +7,17 @@ import {
   updateProduct, 
   deleteProduct 
 } from '../controllers/productController.js';
+import { protect, admin } from '../middleware/authMiddleware.js'; // Import middleware
 
 const router = express.Router();
 
-// GET routes for retrieving data
+// Public routes (Anyone can view products)
 router.get('/', getAllProducts);
 router.get('/:id', getProductById);
 
-// POST route for creating new data
-router.post('/', createProduct);
-
-// PUT route for updating existing data by ID
-router.put('/:id', updateProduct);
-
-// DELETE route for removing data by ID
-router.delete('/:id', deleteProduct);
+// Protected Admin routes (Must be logged in AND be an admin)
+router.post('/', protect, admin, createProduct);
+router.put('/:id', protect, admin, updateProduct);
+router.delete('/:id', protect, admin, deleteProduct);
 
 export default router;

@@ -1,16 +1,27 @@
-import { useState } from 'react'
-import './App.css'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Home from './pages/Home';
+import Shop from './pages/Shop';
+import Cart from './pages/Cart'; // We will create this next!
+import { CartProvider } from './context/CartContext'; // Import the provider
 
 function App() {
-  const [count, setCount] = useState(0)
-
- return (
-    <div className="min-h-screen bg-gray-900 flex items-center justify-center">
-      <h1 className="text-5xl font-bold text-blue-500 hover:text-white transition-colors duration-300">
-        ApexAuto Parts is Live!
-      </h1>
-    </div>
-  )
+  return (
+    <CartProvider>
+      <Router>
+        <div className="flex flex-col min-h-screen">
+          <Navbar />
+          <main className="flex-grow">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/shop" element={<Shop />} />
+              <Route path="/cart" element={<Cart />} />
+            </Routes>
+          </main>
+        </div>
+      </Router>
+    </CartProvider>
+  );
 }
 
-export default App
+export default App;

@@ -35,6 +35,10 @@ const USER = sequelize.define("User", {
     password: { type: DataTypes.STRING, 
         
         allowNull: false },
+        role: {
+    type: DataTypes.STRING,
+    defaultValue: 'user', // Anyone who registers is a regular user by default
+  }
 });
 
 export default USER;
