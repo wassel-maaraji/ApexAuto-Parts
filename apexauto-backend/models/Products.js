@@ -23,7 +23,7 @@ const PRODUCT = sequelize.define('Product', {
     defaultValue: 0,
   },
   imageUrl: {
-    type: DataTypes.STRING,
+    type: DataTypes.TEXT,
     allowNull: true, 
   }
 });
