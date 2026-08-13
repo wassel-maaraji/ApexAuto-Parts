@@ -21,6 +21,10 @@ const PRODUCT = sequelize.define('Product', {
   stockQuantity: {
     type: DataTypes.INTEGER,
     defaultValue: 0,
+  },
+  imageUrl: {
+    type: DataTypes.STRING,
+    allowNull: true, 
   }
 });
 
